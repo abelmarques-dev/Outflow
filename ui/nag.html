@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'" />
+    <title>Outflow reminder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="nag-page">
+    <div class="nag-head"><span>⏰ Reminder</span><span class="spacer"></span><button class="nag-x" id="nagHide" title="Hide (it comes back at the next reminder)" aria-label="Hide">×</button></div>
+    <div id="nagList"></div>
+    <div class="nag-foot"><button class="ghost small" id="nagOpen">All reminders</button></div>
+    <script type="module" src="nag.js"></script>
+  </body>
+</html>

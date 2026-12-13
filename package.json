@@ -1,0 +1,21 @@
+{
+  "name": "outflow",
+  "productName": "Outflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Where your money goes: subscriptions, one-off purchases and spending, reminders that nag until done, an AI assistant that fills it in, and phone access over Tailscale.",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "icon": "node tools/icon-run.mjs",
+    "demo": "node scripts/demo.mjs",
+    "dist": "node scripts/package.mjs",
+    "postinstall": "node node_modules/electron/install.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.3.0"
+  }
+}
