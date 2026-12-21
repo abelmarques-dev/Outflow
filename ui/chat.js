@@ -1,4 +1,4 @@
-// The Assistant page: chats with Claude Opus, which reads the app's data and proposes changes. A proposal is a card under the reply;
+// The Assistant page: chats with Claude Sonnet, which reads the app's data and proposes changes. A proposal is a card under the reply;
 // nothing changes until it is applied here (all of it or some), and it can be undone. Pictures and text files (CSV…) can go with a
 // message: paste, drop, 📎, or the phone's camera.
 
@@ -197,7 +197,7 @@ function draw(el) {
           <button class="ghost small x" data-chat-del="${c.id}" title="Delete this chat" aria-label="Delete this chat">×</button>
         </div>`)}
       </div>
-      <p class="muted small chat-note">Claude Opus, through your Claude subscription. It reads your data and proposes changes; nothing changes until you apply them.</p>
+      <p class="muted small chat-note">Claude Sonnet 5.6, through your Claude subscription. It reads your data and proposes changes; nothing changes until you apply them.</p>
     </aside>
     <section class="chat-main">
       <header class="chat-head">
