@@ -257,6 +257,14 @@ function viewOverview(el) {
             <div class="sub">${m$(paidYear, { whole: true })} subscriptions · ${m$(boughtYear, { whole: true })} purchases · about ${m$(paidYear + boughtYear + restYear, { whole: true })} by the end of the year</div>`
           : html`<div class="sub">on subscriptions · about ${m$(paidYear + restYear, { whole: true })} by the end of the year</div>`}</div>
     </div>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Spending per month
+        <span class="legend" style="margin-left:14px"><span><i style="background:var(--series)"></i>Subscriptions</span>${hasBuys ? html`<span><i style="background:var(--series-2)"></i>Purchases</span>` : ''}<span><i style="background:var(--series-soft)"></i>Subscriptions to come</span></span>
+        <span class="spacer"></span>
+        <span class="seg"><button data-ct="chart" class="${S.chartTable === 'chart' ? 'on' : ''}">Chart</button><button data-ct="table" class="${S.chartTable === 'table' ? 'on' : ''}">Table</button></span>
+      </h2>
+      <div id="monthChart" class="chart"></div>
+    </div>
     <div class="two">
       <div class="card">
         <h2>Coming up<span class="spacer"></span><button class="ghost small" data-goto="calendar">Calendar</button></h2>
@@ -267,14 +275,6 @@ function viewOverview(el) {
         <h2>Per month, by category</h2>
         <div id="catChart"></div>
       </div>
-    </div>
-    <div class="card">
-      <h2>Spending per month
-        <span class="legend" style="margin-left:14px"><span><i style="background:var(--series)"></i>Subscriptions</span>${hasBuys ? html`<span><i style="background:var(--series-2)"></i>Purchases</span>` : ''}<span><i style="background:var(--series-soft)"></i>Subscriptions to come</span></span>
-        <span class="spacer"></span>
-        <span class="seg"><button data-ct="chart" class="${S.chartTable === 'chart' ? 'on' : ''}">Chart</button><button data-ct="table" class="${S.chartTable === 'table' ? 'on' : ''}">Table</button></span>
-      </h2>
-      <div id="monthChart" class="chart"></div>
     </div>`)
 
   // Category bars
