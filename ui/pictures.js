@@ -1,5 +1,5 @@
 // Pictures for the assistant (pasted, dropped, picked, or taken with the phone's camera). Big ones are scaled down to 2400 px on
-// their long side: still sharp enough for small print on a statement, and well within what Claude takes per picture.
+// their long side: still sharp enough for small print on a statement, and well within what the assistant takes per picture.
 const MAX_SIDE = 2400
 const MAX_BYTES = 6 * 1024 * 1024
 

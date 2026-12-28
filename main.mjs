@@ -93,7 +93,7 @@ function fixShortcuts() {
 /**
  * The copy without a window (background.mjs: the boot task of Settings › Phone access) may be running with this data, started before
  * anyone signed in. It is asked to stop, so this app has the data to itself. Started with Windows (hidden), this waits for a reply
- * Claude is writing there to finish; opened by hand, it is stopped at once.
+ * the assistant is writing there to finish; opened by hand, it is stopped at once.
  */
 async function takeOver(dataDir) {
   const began = Date.now()

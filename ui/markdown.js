@@ -1,4 +1,4 @@
-// A small Markdown renderer for Claude's replies: paragraphs, headings, lists, tables, code, bold, italics and links. Everything is
+// A small Markdown renderer for the assistant's replies: paragraphs, headings, lists, tables, code, bold, italics and links. Everything is
 // escaped first, so a reply can never put its own HTML in the page.
 import { esc } from './html.js'
 

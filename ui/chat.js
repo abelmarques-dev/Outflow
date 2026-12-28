@@ -1,4 +1,4 @@
-// The Assistant page: chats with Claude Sonnet, which reads the app's data and proposes changes. A proposal is a card under the reply;
+// The Assistant page: chats with the model chosen in Settings › Assistant, which reads the app's data and proposes changes. A proposal is a card under the reply;
 // nothing changes until it is applied here (all of it or some), and it can be undone. Pictures and text files (CSV…) can go with a
 // message: paste, drop, 📎, or the phone's camera.
 

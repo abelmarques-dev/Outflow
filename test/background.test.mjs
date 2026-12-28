@@ -1,6 +1,6 @@
 // The app's working parts without a window (lib/service.mjs), as the boot task runs them (background.mjs): it says who it is on the
 // phone's port, serves the phone, makes way when the app itself starts, and never touches a reminder by itself. Over real HTTP on
-// free ports; nothing is asked of Claude or of the exchange-rate service.
+// free ports; nothing is asked of the assistant's model or of the exchange-rate service.
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -73,8 +73,8 @@ test('the app itself does not make way', async () => {
   await desktop.close()
 })
 
-test('a hand-over waits for the reply Claude is writing; told to hurry, it stops it; no new reply starts meanwhile', async () => {
-  // Claude here: writes until it is stopped.
+test('a hand-over waits for the reply the assistant is writing; told to hurry, it stops it; no new reply starts meanwhile', async () => {
+  // The stand-in model here: writes until it is stopped.
   let started = 0
   const claude = ({ signal }) => {
     started++
