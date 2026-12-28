@@ -434,7 +434,7 @@ const screenCalls = {
   'data:export': async () => {
     const r = await dialog.showSaveDialog(win, { title: 'Export all data', defaultPath: `subscriptions-${todayStr()}.json`, filters: [{ name: 'JSON', extensions: ['json'] }] })
     if (r.canceled || !r.filePath) return false
-    const { notified, remote: phone, ...d } = store.get()
+    const { notified, remote: phone, secrets, ...d } = store.get()
     writeFileSync(r.filePath, JSON.stringify(d, null, 2))
     return r.filePath
   },

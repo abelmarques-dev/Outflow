@@ -28,6 +28,8 @@ contextBridge.exposeInMainWorld('subs', {
   exportPurchasesCsv: () => call('data:purchasesCsv'),
   saveSettings: (s) => call('settings:set', s),
   refreshRates: () => call('rates:refresh'),
+  aiModels: () => call('ai:models'),
+  setVeniceKey: (key) => call('ai:key', key),
   openUrl: (url) => call('open:url', url),
   openDataFolder: () => call('open:data'),
   exportJson: () => call('data:export'),

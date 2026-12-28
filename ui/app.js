@@ -629,6 +629,7 @@ function viewSettings(el) {
         <div class="field"><div>Closing the window<span class="hint">keeps the app in the tray (bottom right). Right-click its icon › Quit to stop it.</span></div><span></span></div>
         <div class="field"><div>Version<span class="hint">${S.data.version}</span></div><span></span></div>
       </div>`}
+      <div class="card" id="aiCard"><h2>Assistant</h2><p class="muted">Loading the models…</p></div>
       <div class="card"><h2>Exchange rates</h2>
         <div class="field"><div>${r ? html`Rates of <b>${dayLabel(r.date)}</b><span class="hint">${r.source}. Updated every 12 hours while the app runs.</span>` : html`No rates yet<span class="hint">They load from the European Central Bank as soon as the computer is online.</span>`}</div>
           <button data-action="rates">Refresh</button></div>
@@ -645,6 +646,7 @@ function viewSettings(el) {
       </div>`}
     </div>`)
   if (!S.data.remote) phoneCard()
+  aiCard()
   $$('[data-set]', el).forEach((input) =>
     input.addEventListener('change', async () => {
       const k = input.dataset.set
@@ -653,6 +655,46 @@ function viewSettings(el) {
       else reload()
     }),
   )
+}
+
+/** Settings › Assistant: which model answers in the Assistant (Claude on the subscription, or a Venice model with the user's key). */
+async function aiCard() {
+  const card = $('#aiCard')
+  let m
+  try {
+    m = await api.aiModels()
+  } catch (err) {
+    if (card) card.innerHTML = toString(html`<h2>Assistant</h2><p class="error-line">${err.message}</p>`)
+    return
+  }
+  if (!card?.isConnected) return
+  const price = (v) => (v.price ? ` · $${v.price.input} / $${v.price.output} per M tokens` : '')
+  const onVenice = !m.claude.some((c) => c.id === m.current)
+  const known = onVenice ? m.venice.find((v) => v.id === m.current) : null
+  card.innerHTML = toString(html`<h2>Assistant</h2>
+    <div class="field"><div>Model<span class="hint">Claude models run on your Claude subscription (no extra cost). Venice.ai models are paid per use from your Venice account${S.data.remote ? '' : ', with your API key below'}. The choice applies to the next reply, in every chat.</span></div><span></span></div>
+    <select id="aiModel" style="width:100%;margin:2px 0 8px">
+      <optgroup label="Claude · your subscription">${m.claude.map((c) => html`<option value="${c.id}" ${c.id === m.current ? raw('selected') : ''}>${c.name}${c.id === 'claude-sonnet-5-6' ? ' (default)' : ''}</option>`)}</optgroup>
+      <optgroup label="Venice.ai · paid per use">${m.venice.map((v) => html`<option value="${v.id}" ${v.id === m.current ? raw('selected') : ''}>${v.name}${v.vision ? ' · sees pictures' : ''}${price(v)}</option>`)}
+        ${onVenice && !known ? html`<option value="${m.current}" selected>${m.current}</option>` : ''}</optgroup>
+    </select>
+    ${m.error ? html`<p class="error-line" style="margin:0 0 6px">Venice's model list didn't load (${m.error}). Claude models still work.</p>` : ''}
+    ${onVenice && !m.keySet ? html`<p class="error-line" style="margin:0 0 6px">This model needs your Venice API key${S.data.remote ? ' (add it in the app on the computer)' : ' (below)'}.</p>` : ''}
+    ${S.data.remote
+      ? ''
+      : html`<div class="field"><div>Venice API key<span class="hint">${m.keySet ? 'Saved on this computer. It never leaves it except to Venice, and the phone never sees it.' : 'From venice.ai › Settings › API. Kept on this computer only.'}</span></div>
+          <div class="pair" style="max-width:320px"><input type="password" id="veniceKey" placeholder="${m.keySet ? '•••••••• (saved)' : 'Paste the key'}" autocomplete="off" /><button id="veniceKeySave">${m.keySet ? 'Replace' : 'Save'}</button>${m.keySet ? html`<button class="ghost" id="veniceKeyClear">Remove</button>` : ''}</div></div>`}`)
+  $('#aiModel', card).addEventListener('change', async (e) => {
+    const id = e.target.value
+    const v = m.venice.find((x) => x.id === id)
+    if (await attempt(() => api.saveSettings({ aiModel: id === 'claude-sonnet-5-6' ? '' : id }), `The assistant now uses ${v?.name ?? m.claude.find((c) => c.id === id)?.name ?? id}`)) reload()
+  })
+  $('#veniceKeySave', card)?.addEventListener('click', async () => {
+    if (await attempt(() => api.setVeniceKey($('#veniceKey', card).value), 'Venice API key saved')) aiCard()
+  })
+  $('#veniceKeyClear', card)?.addEventListener('click', async () => {
+    if (await attempt(() => api.setVeniceKey(''), 'Venice API key removed')) aiCard()
+  })
 }
 
 /** Settings › Phone access (on the computer): Tailscale, the phone password, the signed-in devices. */

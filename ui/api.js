@@ -71,6 +71,8 @@ export const api =
     },
     saveSettings: (s) => call('settings:set', s),
     refreshRates: () => call('rates:refresh'),
+    aiModels: () => call('ai:models'),
+    setVeniceKey: onlyOnComputer,
     openUrl: async (url) => /^https?:\/\//i.test(url) && window.open(url, '_blank', 'noopener'),
     exportCsv: async () => {
       location.href = '/api/payments.csv'

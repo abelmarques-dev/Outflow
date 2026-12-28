@@ -2,3 +2,6 @@ node_modules/
 release/
 .stage/
 *.log
+
+# Notes for the agents working on this app (personal: never published)
+HANDOUT.md

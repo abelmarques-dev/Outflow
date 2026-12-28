@@ -174,8 +174,12 @@ function messageHtml(m) {
     <div class="md">${raw(markdown(m.content))}</div>
     ${m.error ? html`<div class="error-line">⚠ ${m.error}</div>` : ''}
     ${props.map(proposalCard)}
+    ${m.model ? html`<div class="msg-time">${modelName(m.model)}${m.cost ? ` · about $${m.cost < 0.01 ? m.cost.toFixed(4) : m.cost.toFixed(2)}` : ''}</div>` : ''}
   </div>`
 }
+
+const CLAUDE_NAMES = { 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-opus-5-6': 'Claude Opus 5.6', 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-opus-5-5': 'Claude Opus 5.5' }
+const modelName = (id) => CLAUDE_NAMES[id] ?? `${id} (Venice)`
 
 function draw(el) {
   const keepFocus = document.activeElement?.id === 'chatInput'
@@ -197,7 +201,7 @@ function draw(el) {
           <button class="ghost small x" data-chat-del="${c.id}" title="Delete this chat" aria-label="Delete this chat">×</button>
         </div>`)}
       </div>
-      <p class="muted small chat-note">Claude Sonnet 5.6, through your Claude subscription. It reads your data and proposes changes; nothing changes until you apply them.</p>
+      <p class="muted small chat-note">It reads your data and proposes changes; nothing changes until you apply them. The model is chosen in Settings › Assistant.</p>
     </aside>
     <section class="chat-main">
       <header class="chat-head">
